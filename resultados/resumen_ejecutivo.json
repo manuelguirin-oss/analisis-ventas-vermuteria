@@ -1,0 +1,15 @@
+{
+  "venta_total": 70087575.0,
+  "tickets": 1525,
+  "cubiertos": 3309,
+  "ticket_promedio": 45959.065573770495,
+  "venta_por_cubierto": 21180.893019038984,
+  "rubro_lider": "Comidas",
+  "producto_lider": "BOTELLA MARTINI SODA",
+  "alertas_calidad": 26,
+  "graficos_generados": [
+    "grafico_evolucion_mensual.png",
+    "grafico_ventas_por_rubro.png",
+    "grafico_top_productos.png"
+  ]
+}

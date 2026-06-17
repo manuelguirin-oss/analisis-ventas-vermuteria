@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.xlsx
+
+alertas_calidad_datos.csv
+ranking_productos.csv
+ventas_articulos_consolidada.csv
+ventas_por_rubro.csv
