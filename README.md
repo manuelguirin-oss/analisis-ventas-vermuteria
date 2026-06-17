@@ -1,69 +1,96 @@
 # Analisis de ventas de una vermuteria
 
-Mini proyecto de analisis de datos aplicado a un comercio gastronomico. El objetivo es consolidar reportes Excel exportados desde el sistema de ventas, limpiar la informacion y generar indicadores accionables para entender ventas, tickets, rubros, productos y calidad de datos.
+Proyecto de analisis de datos aplicado a un comercio gastronomico. El objetivo fue transformar reportes Excel exportados desde el sistema de ventas en un analisis reproducible con Python, indicadores comerciales, visualizaciones y alertas de calidad de datos.
 
-## Objetivo
+## Resumen del proyecto
 
-Transformar archivos operativos de ventas en un reporte reproducible que responda:
+Se analizaron ventas de enero a marzo de 2026 a partir de dos tipos de reportes:
 
-- Cuanto se vendio por mes.
-- Cual fue el ticket promedio y la venta por cubierto.
-- Que rubros y productos explicaron mayor facturacion.
-- Que registros necesitan revision por problemas de calidad de datos.
+- Ventas detalladas por ticket.
+- Ventas agrupadas por articulo.
 
-## Herramientas
+El trabajo consolida los archivos originales, normaliza columnas, calcula KPIs y genera salidas listas para revisar: CSV limpios, graficos y un reporte ejecutivo.
+
+## Herramientas utilizadas
 
 - Python
 - pandas
+- openpyxl
 - matplotlib
-- Excel como fuente de datos
+- Git y GitHub
 
-## Estructura esperada de datos
+## Principales indicadores
 
-El script espera una carpeta con archivos similares a:
+| Indicador | Resultado |
+|---|---:|
+| Venta total analizada | $70.087.575 |
+| Tickets analizados | 1.525 |
+| Cubiertos registrados | 3.309 |
+| Ticket promedio | $45.959 |
+| Venta promedio por cubierto | $21.181 |
+| Rubro lider | Comidas |
+| Producto lider | BOTELLA MARTINI SODA |
+| Registros con alertas de calidad | 26 |
 
-- `Ventas Detalladas_ (...).xlsx`
-- `Ventas por articulos (...).xlsx`
+## Hallazgos principales
 
-Los reportes deben tener una hoja llamada `data`, como los exportados por el sistema original.
+- **Comidas fue el rubro de mayor facturacion**, con el 45,8% de la venta por articulos.
+- **BOTELLA MARTINI SODA fue el producto lider**, representando el 11,1% de la venta total por articulos.
+- **Marzo tuvo el ticket promedio mas alto** del periodo, aunque con menor cantidad de tickets que enero y febrero.
+- **Jueves fue el dia con mayor facturacion acumulada**, con $16.359.740 en ventas.
+- Se detectaron **26 registros con alertas de calidad**, principalmente articulos sin rubro o productos marcados como inexistentes.
 
-## Como ejecutarlo
+## Visualizaciones
 
-Desde esta carpeta:
+### Evolucion mensual de ventas
+
+![Evolucion mensual de ventas](resultados/grafico_evolucion_mensual.png)
+
+### Ventas por rubro
+
+![Ventas por rubro](resultados/grafico_ventas_por_rubro.png)
+
+### Top 10 productos
+
+![Top 10 productos](resultados/grafico_top_productos.png)
+
+## Archivos del proyecto
+
+| Archivo | Descripcion |
+|---|---|
+| `analisis_ventas_vermuteria.py` | Script principal del proyecto. Lee los Excel, limpia datos, calcula indicadores y genera resultados. |
+| `mini_proyecto_ventas_vermuteria.py` | Primera version del analisis, conservada como antecedente del desarrollo. |
+| `requirements.txt` | Librerias necesarias para ejecutar el proyecto. |
+| `resultados/reporte_ejecutivo.md` | Reporte resumido con indicadores y lecturas de negocio. |
+| `resultados/ranking_productos.csv` | Ranking de productos por facturacion. |
+| `resultados/ventas_por_rubro.csv` | Ventas agrupadas por rubro. |
+| `resultados/resumen_mensual_tickets.csv` | KPIs mensuales de tickets, cubiertos y ticket promedio. |
+| `resultados/alertas_calidad_datos.csv` | Registros que requieren revision por posibles problemas de datos. |
+
+## Como ejecutar el proyecto
+
+Instalar dependencias:
 
 ```bash
-python analisis_ventas_vermuteria.py --data-dir "C:\Users\manue\OneDrive\Desktop\Proyecto Vermuteria" --output-dir "resultados"
+pip install -r requirements.txt
 ```
 
-## Resultados generados
+Ejecutar el analisis desde la carpeta del proyecto:
 
-- `ventas_articulos_consolidada.csv`
-- `ventas_tickets_consolidada.csv`
-- `resumen_mensual_articulos.csv`
-- `resumen_mensual_tickets.csv`
-- `ranking_productos.csv`
-- `ventas_por_rubro.csv`
-- `alertas_calidad_datos.csv`
-- `reporte_ejecutivo.md`
-- Graficos PNG de evolucion mensual, rubros y top productos.
+```bash
+python analisis_ventas_vermuteria.py --data-dir "." --output-dir "resultados"
+```
 
-## Indicadores del proyecto
+El script genera automaticamente los CSV consolidados, el reporte ejecutivo y los graficos.
 
-El analisis calcula:
+## Privacidad de datos
 
-- Venta total.
-- Cantidad de tickets.
-- Cubiertos registrados.
-- Ticket promedio.
-- Venta promedio por cubierto.
-- Ranking de productos por venta.
-- Ranking de rubros por venta.
-- Alertas de calidad de datos.
+Los archivos Excel originales no se incluyen en este repositorio para proteger la informacion operativa del comercio. El repositorio conserva el codigo, los resultados procesados y las visualizaciones necesarias para mostrar el flujo de trabajo analitico.
 
 ## Valor para negocio
 
-Este proyecto simula una tarea real de analisis comercial: pasar de exportaciones crudas del sistema a una lectura clara para tomar decisiones. Permite detectar productos lideres, categorias relevantes, evolucion mensual y datos que deben corregirse antes de usarse en reportes gerenciales.
+Este proyecto muestra como pasar de exportaciones operativas a informacion accionable. Permite identificar rubros lideres, productos con mayor facturacion, evolucion de ventas, comportamiento por dia de la semana y problemas de calidad de datos que deberian corregirse antes de tomar decisiones comerciales.
 
-## Posible descripcion para CV
+## Descripcion breve para CV
 
-**Analisis de ventas para comercio gastronomico:** desarrolle un pipeline en Python para consolidar reportes Excel, limpiar datos comerciales y construir KPIs de ventas, ticket promedio, rubros, productos y calidad de datos. Genere reportes CSV, visualizaciones y un resumen ejecutivo orientado a decisiones de negocio.
+**Analisis de ventas para comercio gastronomico:** desarrolle un pipeline en Python para consolidar reportes Excel, limpiar datos comerciales y construir KPIs de facturacion, ticket promedio, productos lideres, rubros y calidad de datos. Genere reportes CSV, visualizaciones y un resumen ejecutivo orientado a decisiones de negocio.
